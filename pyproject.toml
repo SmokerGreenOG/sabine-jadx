@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sabine-jadx"
+version = "1.0.0"
+description = "Sabine Core — APK decompiler (jadx wrapper). Decompiles Android APK/DEX to Java source."
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "SmokerGreenOG"}]
+keywords = ["apk", "decompiler", "android", "jadx", "reverse-engineering"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Disassemblers",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.entry-points."sabine_core.tools"]
+jadx = "sabine_jadx.plugin:create_plugin"
+
+[tool.setuptools.packages.find]
+include = ["sabine_jadx*"]
